@@ -1,34 +1,0 @@
-[1mdiff --git a/.gitignore b/.gitignore[m
-[1mindex 5bf652c..3fb944c 100644[m
-[1m--- a/.gitignore[m
-[1m+++ b/.gitignore[m
-[36m@@ -1,3 +1,5 @@[m
- .venv[m
- __pycache__[m
- .evn[m
-[32m+[m[32m.env[m
-[32m+[m[32m.vscode/[m
-\ No newline at end of file[m
-[1mdiff --git a/day03_ai.py b/day03_ai.py[m
-[1mnew file mode 100644[m
-[1mindex 0000000..392c159[m
-[1m--- /dev/null[m
-[1m+++ b/day03_ai.py[m
-[36m@@ -0,0 +1,16 @@[m
-[32m+[m[32mimport os[m[41m[m
-[32m+[m[32mfrom dotenv import load_dotenv[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mload_dotenv()[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mapi_key = os.getenv("MODEL_API_KEY")[m[41m[m
-[32m+[m[32mmodel_name = os.getenv("MODEL_NAME")[m[41m[m
-[32m+[m[32mapi_env = os.getenv("APP_ENV")[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mif api_key:[m[41m[m
-[32m+[m[32m    print("API Key 설정 확인 : 성공")[m[41m[m
-[32m+[m[32melse:[m[41m[m
-[32m+[m[32m    print("API Key 설정 확인 : 실패")[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mprint(f"사용 모델: {model_name}")[m[41m[m
-[32m+[m[32mprint(f"환경 설정: {api_env}")[m
-\ No newline at end of file[m
