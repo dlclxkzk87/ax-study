@@ -1,247 +1,0 @@
-[1mdiff --git a/202612/day16_ai_domain_validation.py b/202612/day16_ai_domain_validation.py[m
-[1mindex 7288dac..dfb88e6 100644[m
-[1m--- a/202612/day16_ai_domain_validation.py[m
-[1m+++ b/202612/day16_ai_domain_validation.py[m
-[36m@@ -1,121 +1,121 @@[m
-[31m-# ------------------------------------------------[m
-[31m-# Python에서 bool은 int를 상속받는다.[m
-[31m-# value = 3[m
-[31m-# print(isinstance(value, int))[m
-[31m-# print(isinstance(True, int))[m
-[31m-# print(type(value) is int)[m
-[31m-[m
-[31m-# value = "hello"[m
-[31m-# result = type(value) is int and value >= 0[m
-[31m-# print(result)[m
-[31m-# ------------------------------------------------[m
-[31m-import json[m
-[31m-[m
-[31m-def validate_count(value, total):[m
-[31m-    return type(value) is int and 0 <= value <= total[m
-[31m-# 뒤에 있는 연산을 안전하게 실해아기 위한 조건을 앞에 배치[m
-[31m-[m
-[31m-total = 10[m
-[31m-test_cases = [[m
-[31m-    '{"approved_count": 3}',[m
-[31m-    '{"approved_count": -1}',[m
-[31m-    '{"approved_count": 0}',[m
-[31m-    '{"approved_count": 11}',[m
-[31m-    '{"approved_count": true}',[m
-[31m-    '{"approved_count": "3"}',[m
-[31m-    '{"approved_count": 10}',[m
-[31m-    '{"approved_count": null}',[m
-[31m-][m
-[31m-[m
-[31m-for text in test_cases:[m
-[31m-    data = json.loads(text)[m
-[31m-    count = data["approved_count"][m
-[31m-    result = validate_count(count, total)[m
-[31m-[m
-[31m-    print([m
-[31m-        f"값: {count!r} | "                         # !r : repr()을 적용하여 객체의 표현을 출력한다. [m
-[31m-        f"자료형: {type(count).__name__} | "        # __name__ : 자료형의 이름만 추출한다. [m
-[31m-        f"검증 결과: {result}"[m
-[31m-    )[m
-[31m-[m
-[31m-print("\n[단락 평가 실험]")[m
-[31m-[m
-[31m-value = "3"[m
-[31m-print("실험 1")[m
-[31m-result = type(value) is int and 0 <= value <= 10[m
-[31m-print(result)[m
-[31m-print("실험 2")[m
-[31m-try:[m
-[31m-    result = 0 <= value <= 10 and type(value) is int[m
-[31m-    print(result)[m
-[31m-except TypeError as e:[m
-[31m-    print("오류 발생:", e)[m
-[31m-[m
-[31m-print("\n[독립 실습 - 의미 검증]")[m
-[31m-"""[m
-[31m-1. 기존에 작성한 validate_count() 함수를 재사용하세요.[m
-[31m-2. 기존 함수의 내용을 그대로 복사하지 마세요.[m
-[31m-3. AI가 반환한 값과 실제 승인 건수가 일치하는지 검사하세요.[m
-[31m-4. 모든 검증 조건을 충족하면 True를 반환하세요.[m
-[31m-5. 하나라도 충족하지 못하면 False를 반환하세요.[m
-[31m-6. 잘못된 자료형이 들어와도 프로그램이 중단되지 않아야 합니다.[m
-[31m-"""[m
-[31m-def validate_ai_result(value, total, actual_count):[m
-[31m-    if type(total) is not int or type(actual_count) is not int:[m
-[31m-        return False[m
-[31m-    if not validate_count(value, total):[m
-[31m-        return False[m
-[31m-    return value == actual_count[m
-[31m-[m
-[31m-total = 10[m
-[31m-actual_count = 5[m
-[31m-[m
-[31m-test_values = [[m
-[31m-    5,[m
-[31m-    7,[m
-[31m-    -1,[m
-[31m-    11,[m
-[31m-    True,[m
-[31m-    "5",[m
-[31m-    None,[m
-[31m-    0,[m
-[31m-    10,[m
-[31m-][m
-[31m-[m
-[31m-for value in test_values:[m
-[31m-    result = validate_ai_result([m
-[31m-        value, total, actual_count[m
-[31m-    )[m
-[31m-    print(f"입력값: {value!r} | 검증 결과: {result}")[m
-[31m-[m
-[31m-print("\n[자동 검증 테스트]")[m
-[31m-[m
-[31m-# 정상 데이터[m
-[31m-assert validate_ai_result(5, 10, 5) is True[m
-[31m-[m
-[31m-# 원본 데이터 불일치[m
-[31m-assert validate_ai_result(7, 10, 5) is False[m
-[31m-[m
-[31m-# 도메인 제약 조건 위반[m
-[31m-assert validate_ai_result(-1, 10, 5) is False[m
-[31m-assert validate_ai_result(11, 10, 5) is False[m
-[31m-[m
-[31m-# 잘못된 자료형[m
-[31m-assert validate_ai_result(True, 10, 5) is False[m
-[31m-assert validate_ai_result("5", 10, 5) is False[m
-[31m-assert validate_ai_result(None, 10, 5) is False[m
-[31m-[m
-[31m-# 경계값 검증[m
-[31m-assert validate_ai_result(0, 10, 0) is True[m
-[31m-assert validate_ai_result(10, 10, 10) is True[m
-[31m-[m
-[31m-# 추가 방어 로직 검증[m
-[31m-assert validate_ai_result(5, "10", 5) is False[m
-[31m-assert validate_ai_result(5, 10, "5") is False[m
-[31m-assert validate_ai_result(5, None, 5) is False[m
-[31m-[m
-[31m-# Boolean과 정수의 동등성 문제 검증[m
-[31m-assert validate_ai_result(True, 10, 1) is False[m
-[31m-assert validate_ai_result(1, 10, True) is False[m
-[31m-[m
-[31m-print("전체 14개 테스트 검증 통과!")[m
-[32m+[m[32m# ------------------------------------------------[m[41m[m
-[32m+[m[32m# Python에서 bool은 int를 상속받는다.[m[41m[m
-[32m+[m[32m# value = 3[m[41m[m
-[32m+[m[32m# print(isinstance(value, int))[m[41m[m
-[32m+[m[32m# print(isinstance(True, int))[m[41m[m
-[32m+[m[32m# print(type(value) is int)[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# value = "hello"[m[41m[m
-[32m+[m[32m# result = type(value) is int and value >= 0[m[41m[m
-[32m+[m[32m# print(result)[m[41m[m
-[32m+[m[32m# ------------------------------------------------[m[41m[m
-[32m+[m[32mimport json[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mdef validate_count(value, total):[m[41m[m
-[32m+[m[32m    return type(value) is int and 0 <= value <= total[m[41m[m
-[32m+[m[32m# 뒤에 있는 연산을 안전하게 실해아기 위한 조건을 앞에 배치[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mtotal = 10[m[41m[m
-[32m+[m[32mtest_cases = [[m[41m[m
-[32m+[m[32m    '{"approved_count": 3}',[m[41m[m
-[32m+[m[32m    '{"approved_count": -1}',[m[41m[m
-[32m+[m[32m    '{"approved_count": 0}',[m[41m[m
-[32m+[m[32m    '{"approved_count": 11}',[m[41m[m
-[32m+[m[32m    '{"approved_count": true}',[m[41m[m
-[32m+[m[32m    '{"approved_count": "3"}',[m[41m[m
-[32m+[m[32m    '{"approved_count": 10}',[m[41m[m
-[32m+[m[32m    '{"approved_count": null}',[m[41m[m
-[32m+[m[32m][m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mfor text in test_cases:[m[41m[m
-[32m+[m[32m    data = json.loads(text)[m[41m[m
-[32m+[m[32m    count = data["approved_count"][m[41m[m
-[32m+[m[32m    result = validate_count(count, total)[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m    print([m[41m[m
-[32m+[m[32m        f"값: {count!r} | "                         # !r : repr()을 적용하여 객체의 표현을 출력한다.[m[41m [m
-[32m+[m[32m        f"자료형: {type(count).__name__} | "        # __name__ : 자료형의 이름만 추출한다.[m[41m [m
-[32m+[m[32m        f"검증 결과: {result}"[m[41m[m
-[32m+[m[32m    )[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mprint("\n[단락 평가 실험]")[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mvalue = "3"[m[41m[m
-[32m+[m[32mprint("실험 1")[m[41m[m
-[32m+[m[32mresult = type(value) is int and 0 <= value <= 10[m[41m[m
-[32m+[m[32mprint(result)[m[41m[m
-[32m+[m[32mprint("실험 2")[m[41m[m
-[32m+[m[32mtry:[m[41m[m
-[32m+[m[32m    result = 0 <= value <= 10 and type(value) is int[m[41m[m
-[32m+[m[32m    print(result)[m[41m[m
-[32m+[m[32mexcept TypeError as e:[m[41m[m
-[32m+[m[32m    print("오류 발생:", e)[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mprint("\n[독립 실습 - 의미 검증]")[m[41m[m
-[32m+[m[32m"""[m[41m[m
-[32m+[m[32m1. 기존에 작성한 validate_count() 함수를 재사용하세요.[m[41m[m
-[32m+[m[32m2. 기존 함수의 내용을 그대로 복사하지 마세요.[m[41m[m
-[32m+[m[32m3. AI가 반환한 값과 실제 승인 건수가 일치하는지 검사하세요.[m[41m[m
-[32m+[m[32m4. 모든 검증 조건을 충족하면 True를 반환하세요.[m[41m[m
-[32m+[m[32m5. 하나라도 충족하지 못하면 False를 반환하세요.[m[41m[m
-[32m+[m[32m6. 잘못된 자료형이 들어와도 프로그램이 중단되지 않아야 합니다.[m[41m[m
-[32m+[m[32m"""[m[41m[m
-[32m+[m[32mdef validate_ai_result(value, total, actual_count):[m[41m[m
-[32m+[m[32m    if type(total) is not int or type(actual_count) is not int:[m[41m[m
-[32m+[m[32m        return False[m[41m[m
-[32m+[m[32m    if not validate_count(value, total):[m[41m[m
-[32m+[m[32m        return False[m[41m[m
-[32m+[m[32m    return value == actual_count[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mtotal = 10[m[41m[m
-[32m+[m[32mactual_count = 5[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mtest_values = [[m[41m[m
-[32m+[m[32m    5,[m[41m[m
-[32m+[m[32m    7,[m[41m[m
-[32m+[m[32m    -1,[m[41m[m
-[32m+[m[32m    11,[m[41m[m
-[32m+[m[32m    True,[m[41m[m
-[32m+[m[32m    "5",[m[41m[m
-[32m+[m[32m    None,[m[41m[m
-[32m+[m[32m    0,[m[41m[m
-[32m+[m[32m    10,[m[41m[m
-[32m+[m[32m][m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mfor value in test_values:[m[41m[m
-[32m+[m[32m    result = validate_ai_result([m[41m[m
-[32m+[m[32m        value, total, actual_count[m[41m[m
-[32m+[m[32m    )[m[41m[m
-[32m+[m[32m    print(f"입력값: {value!r} | 검증 결과: {result}")[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mprint("\n[자동 검증 테스트]")[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# 정상 데이터[m[41m[m
-[32m+[m[32massert validate_ai_result(5, 10, 5) is True[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# 원본 데이터 불일치[m[41m[m
-[32m+[m[32massert validate_ai_result(7, 10, 5) is False[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# 도메인 제약 조건 위반[m[41m[m
-[32m+[m[32massert validate_ai_result(-1, 10, 5) is False[m[41m[m
-[32m+[m[32massert validate_ai_result(11, 10, 5) is False[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# 잘못된 자료형[m[41m[m
-[32m+[m[32massert validate_ai_result(True, 10, 5) is False[m[41m[m
-[32m+[m[32massert validate_ai_result("5", 10, 5) is False[m[41m[m
-[32m+[m[32massert validate_ai_result(None, 10, 5) is False[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# 경계값 검증[m[41m[m
-[32m+[m[32massert validate_ai_result(0, 10, 0) is True[m[41m[m
-[32m+[m[32massert validate_ai_result(10, 10, 10) is True[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# 추가 방어 로직 검증[m[41m[m
-[32m+[m[32massert validate_ai_result(5, "10", 5) is False[m[41m[m
-[32m+[m[32massert validate_ai_result(5, 10, "5") is False[m[41m[m
-[32m+[m[32massert validate_ai_result(5, None, 5) is False[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32m# Boolean과 정수의 동등성 문제 검증[m[41m[m
-[32m+[m[32massert validate_ai_result(True, 10, 1) is False[m[41m[m
-[32m+[m[32massert validate_ai_result(1, 10, True) is False[m[41m[m
-[32m+[m[41m[m
-[32m+[m[32mprint("전체 14개 테스트 검증 통과!")[m[41m[m
