@@ -2,7 +2,47 @@
 
 데이터 이용 신청을 검증하고 승인 현황을 집계하는 Python 실습 저장소입니다. 합성 신청 데이터를 사용해 **AI가 생성한 요약을 원본 집계와 대조하는 방법**을 학습합니다.
 
-장기 목표는 이 실습을 **AI 기반 데이터안심구역 운영지원 플랫폼**으로 확장하는 것입니다.
+## Vision
+
+AI 기술의 발전을 현실의 문제 해결로 연결하고,
+인간의 삶을 개선하며 활동 가능성을 확장하는
+지능형 시스템을 개발하는 것을 목표로 합니다.
+
+데이터 엔지니어링과 소프트웨어 개발을 기반으로
+에너지와 제조 산업에서 전문성을 확보하고,
+장기적으로 로봇과 우주항공 분야까지
+AI 기술의 적용 범위를 확장하고자 합니다.
+
+## Long-Term Research Interests
+
+- Data Engineering
+- Applied Artificial Intelligence
+- Energy Intelligence
+- Industrial AI
+- Optimization and Simulation
+- Robotics and Physical AI
+- Intelligent Autonomous Systems
+- Space AI
+
+## Current Focus
+
+Industrial Energy Intelligence Platform
+
+산업 에너지 데이터를 활용한 수요 예측,
+이상탐지 및 운영 의사결정 지원 시스템 개발
+
+## Main Project
+
+### Industrial Energy Intelligence Platform
+
+AI 기반 산업 에너지 예측·이상탐지 및 운영 의사결정 지원 시스템
+
+- 산업 에너지 데이터 수집 및 품질 관리
+- 시계열 기반 전력 수요 예측
+- 비정상적인 에너지 소비 패턴 탐지
+- 에너지 비용 분석 및 최적화 시뮬레이션
+- LLM과 RAG를 활용한 분석 및 의사결정 지원
+- 데이터 파이프라인 구축 및 서비스 운영 자동화
 
 ## 월별 실습
 
