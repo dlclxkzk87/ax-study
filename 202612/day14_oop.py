@@ -23,11 +23,17 @@ if __name__ == "__main__":
 
     r2.reject()
     
+    result = r1.approve()
+
+    print(r1.status)
+    print(result)
+    
     print(r1.id, r1.status)
     print(r2.id, r2.status)
     
     assert r1.status == "approved"
     assert r2.status == "rejected"
+
 
 
 # r = Request(1, "pending") 
